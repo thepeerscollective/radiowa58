@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header className={`nav${open ? ' open' : ''}`}>
       <div className="wrap">
-        <a className="logo" href={href('/')} aria-label="Bar Radiowa 58, strona główna"><Mark /><span><b>Radiowa 58</b><span>listening bar · Zakład 58, Kraków</span></span></a>
+        <a className="logo" href={href('/')} aria-label="Bar Radiowa 58, strona główna"><Mark /><b>Radiowa 58</b></a>
         <nav aria-label="Główna"><ul>{NAV.map(([l, h]) => <li key={h}><a href={href(h)} aria-current={!h.includes('#') && path.startsWith(h) ? 'page' : undefined}>{l}</a></li>)}</ul></nav>
         <Lang />
         <a className="btn" href={href('/stolik/')}>Stolik</a>
