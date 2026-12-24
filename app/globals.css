@@ -98,7 +98,7 @@ html.tr body{visibility:hidden}
 .art-circle .shape{background:radial-gradient(circle at 70% 36%,var(--ink) 0 26%,transparent 26.5%)}
 .art-split .shape{background:linear-gradient(90deg,transparent 50%,var(--ink) 50%)}
 .art-split .cv-day,.art-split .cv-t{mix-blend-mode:difference;color:var(--bg)}
-.art-arc .shape{background:radial-gradient(circle at 100% 0,transparent 0 40%,var(--ink) 40% 47%,transparent 47% 58%,var(--ink) 58% 65%,transparent 65%)}
+.art-arc .shape{background:radial-gradient(circle at 100% 0,transparent 0 26%,var(--ink) 26% 33%,transparent 33% 43%,var(--ink) 43% 50%,transparent 50%)}
 .art-stripes .shape{background:repeating-linear-gradient(-30deg,transparent 0 14px,var(--ink) 14px 20px);opacity:.9;clip-path:polygon(0 0,100% 0,100% 46%,0 70%)}
 .art-dots .shape{background:radial-gradient(circle,var(--ink) 0 6px,transparent 6.5px) 0 0/26px 26px;clip-path:inset(0 0 48% 0)}
 .art-grid .shape{background:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/50% 50%;clip-path:inset(0 0 50% 0)}
