@@ -66,11 +66,11 @@ html.tr body{visibility:hidden}
 .sl-stage[data-s="1"] .disc,.sl-stage[data-s="2"] .disc{transform:translateX(80%)}
 .grooves{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0d0b09 0 2px,#26211b 2px 3px),conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.08) 60deg,transparent 80deg 220deg,rgba(255,255,255,.06) 240deg,transparent 260deg)}
 .grooves::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.09) 60deg,transparent 80deg 220deg,rgba(255,255,255,.07) 240deg,transparent 260deg)}
-.label{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:var(--yellow);color:var(--dark);display:grid;place-items:center;align-content:center;text-align:center;gap:1px;animation:turnlbl .6s ease}
+.label{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:var(--yellow);color:var(--dark);display:grid;justify-items:center;align-content:start;padding-top:9%;text-align:center;gap:1px;animation:turnlbl .6s ease}
 .sl-stage[data-s="2"] .label{background:var(--paper)}
-.label b{font-family:var(--disp);font-weight:400;font-size:calc(var(--w) * .12);line-height:.8}
-.label i{font-style:normal;font-family:var(--mono);font-size:calc(var(--w) * .022);letter-spacing:.1em;text-transform:uppercase}
-.label small{font-family:var(--serif);font-size:calc(var(--w) * .026);max-width:80%;line-height:1.1}
+.label b{font-family:var(--disp);font-weight:400;font-size:calc(var(--w) * .085);line-height:.8}
+.label i{margin-top:calc(var(--w) * .07);font-style:normal;font-family:var(--mono);font-size:calc(var(--w) * .022);letter-spacing:.1em;text-transform:uppercase}
+.label small{font-family:var(--serif);font-size:calc(var(--w) * .021);max-width:74%;line-height:1.05}
 .label em{font-style:normal;font-family:var(--mono);font-size:calc(var(--w) * .02)}
 .label::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#0d0b09}
 @keyframes turnlbl{from{transform:rotateY(90deg)}to{transform:none}}
