@@ -4,7 +4,7 @@ import { DICT, RULES } from '@/lib/en';
 
 /** PL / EN without a second copy of the site: every Polish string on the page is looked up in a dictionary
  *  (plus a few patterns for numbers and dates) and swapped in place. Originals are kept, so PL comes back exactly. */
-const ATTRS = ['alt', 'placeholder', 'aria-label', 'title'];
+const ATTRS = ['alt', 'placeholder', 'aria-label', 'aria-valuetext', 'title'];
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
 const orig = new Map<Node, string>();
 const origAttr = new Map<Element, Record<string, string>>();
@@ -63,6 +63,7 @@ function start() {
   obs = new MutationObserver(ms => {
     if (busy) return; busy = true;
     for (const m of ms) {
+      if ((m.target as Element).nodeName === 'TITLE' || m.target.parentElement?.nodeName === 'TITLE') { const cur = document.title; const t = tr(cur); if (t !== null && t !== cur) { document.documentElement.dataset.plTitle = cur; document.title = t; } continue; }
       if (m.type === 'characterData') apply(m.target);
       else if (m.type === 'attributes') apply(m.target);
       else m.addedNodes.forEach(x => apply(x));
@@ -70,6 +71,7 @@ function start() {
     busy = false;
   });
   obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  const tt = document.querySelector('title'); if (tt) obs.observe(tt, { childList: true, characterData: true, subtree: true });
 }
 function stop() { obs?.disconnect(); obs = null; restore(); meta(false); }
 
@@ -99,5 +101,3 @@ export default function Lang({ className = '' }: { className?: string }) {
   );
 }
 
-/** Inline in <head>: hides the page for a moment on EN visits so Polish never flashes. */
-export const LANG_BOOT = `try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||(q!=='pl'&&localStorage.getItem('lang')==='en')){document.documentElement.classList.add('tr');document.documentElement.lang='en';setTimeout(function(){document.documentElement.classList.remove('tr')},1500)}}catch(e){}`;

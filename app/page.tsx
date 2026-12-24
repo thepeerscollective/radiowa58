@@ -1,4 +1,5 @@
-import Crate from '@/components/Crate';
+import Sleeve from '@/components/Sleeve';
+import Shelf from '@/components/Shelf';
 import Tracklist from '@/components/Tracklist';
 import { img, href, LOFTS } from '@/lib/base';
 import { ALBUMS } from '@/lib/data';
@@ -7,38 +8,27 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-bg" aria-hidden="true"><img src={img('v01')} alt="" /></div>
         <div className="wrap hero-in">
           <div className="hero-txt">
-            <p className="eyebrow">Hala B · dawna fabryka radia · Kraków</p>
-            <h1>Ciszej przy muzyce.<br /><em>Głośniej przy barze.</em></h1>
-            <p className="lede">Listening bar w hali, gdzie w 1958 składano radioodbiorniki. Tysiąc osiemset płyt, wzmacniacz lampowy, koktajle podawane jak kolejne utwory na stronie A.</p>
-            <div className="cta"><a className="btn" href={href('/stolik/')}>Zarezerwuj stolik</a><a className="btn ghost" href={href('/karta/')}>Zobacz kartę</a></div>
-            <ul className="facts"><li><b>1800</b> płyt</li><li><b>40</b> miejsc</li><li><b>0</b> playlist z telefonu</li></ul>
+            <h1>Płytę gramy od początku do końca</h1>
+            <p className="lede">Listening bar w hali B dawnej fabryki radia. Przez cały wieczór leci jedna płyta naraz, przy kanapach rozmawia się ciszej, a karta jest wydrukowana jak tył okładki.</p>
+            <div className="cta"><a className="btn" href={href('/stolik/')}>Zarezerwuj stolik</a><a className="btn ghost" href={href('/karta/')}>Karta</a></div>
           </div>
-          <Crate />
+          <Sleeve />
         </div>
       </section>
 
-      <section className="hall" id="bar">
-        <div className="wrap hall-in">
-          <figure className="rv ph tall"><img src={img('v06')} alt="Ściana z płytami i drabina w Radiowej 58" /><figcaption>Ściana płyt, od Armstronga do Zappy. Drabina jest dla nas, ale możesz poprosić.</figcaption></figure>
-          <div className="hall-txt">
-            <p className="eyebrow">Jak tu jest</p>
-            <h2>Trzy zasady,<br /><em>reszta wedle uznania.</em></h2>
-            <ol className="rules">
-              <li className="rv"><b>01</b><span><strong>Płyty gramy w całości.</strong> Nie przeskakujemy utworów. Jak strona A się kończy, ktoś wstaje i ją odwraca.</span></li>
-              <li className="rv"><b>02</b><span><strong>Przy głośnikach ciszej.</strong> Kanapy z przodu są do słuchania. Przy barze i pod ścianą można rozmawiać normalnie.</span></li>
-              <li className="rv"><b>03</b><span><strong>Prośby na kartce.</strong> Chcesz coś usłyszeć? Napisz tytuł na kartce i zostaw przy gramofonie. Gramy, jak pasuje do wieczoru.</span></li>
-            </ol>
-            <figure className="rv ph small"><img src={img('v02')} alt="Gramofon i wzmacniacz lampowy" /><figcaption>Wzmacniacz lampowy złożony z części znalezionych w tej hali.</figcaption></figure>
-          </div>
+      <section className="week" id="bar">
+        <div className="wrap">
+          <div className="sec-h"><h2>Na półce w tym tygodniu</h2><p>Każdy wieczór ma swoją okładkę. Odwróć jedną, a z tyłu przeczytasz, kto gra i do której.</p></div>
+          <Shelf />
+          <p className="closed hand">w poniedziałek zamknięte, wtedy myjemy płyty</p>
         </div>
       </section>
 
       <section className="menu-pre">
         <div className="wrap">
-          <div className="sec-h"><p className="eyebrow">Karta</p><h2>Strona A, <em>sześć utworów.</em></h2><a className="more" href={href('/karta/')}>Cała karta: klasyki, bez procentów, kuchnia →</a></div>
+          <div className="sec-h"><h2>Karta, strona A</h2><p>Nasze koktajle. Klasyki, napoje bez alkoholu i kuchnia są na stronie B i we wkładce. <a href={href('/karta/')}>Cała karta</a></p></div>
           <Tracklist short />
         </div>
       </section>
@@ -46,36 +36,34 @@ export default function Home() {
       <section className="wed">
         <div className="wrap wed-in">
           <div>
-            <p className="eyebrow">Środy, 20:00</p>
-            <h2>Jeden album, <em>od pierwszej do ostatniej minuty.</em></h2>
-            <p>Gasimy połowę świateł, barman siada z nami. Przez czterdzieści minut nikt nie zamawia i nikt nie mówi. Potem rozmawiamy o płycie, kto chce.</p>
+            <h2>W środę jeden album w całości</h2>
+            <p>O 20:00 gasimy połowę świateł, a barman siada z nami. Przez czterdzieści minut nikt nie zamawia i nikt nie rozmawia. Potem gadamy o płycie, kto chce.</p>
             <a className="btn ghost" href={href('/wieczory/')}>Zapisz się na odsłuch</a>
           </div>
-          <ol className="next3">
-            {ALBUMS.slice(0, 3).map(a => <li key={a.date} className="rv"><span>{a.date}</span><b>{a.album}</b><small>{a.artist} · {a.year}</small></li>)}
+          <ol className="tix">
+            {ALBUMS.slice(0, 3).map(a => <li key={a.date} className="ticket"><span className="ad"><b>{a.date}</b><small>środa, 20:00</small></span><span className="aa"><b>{a.album}</b><small>{`${a.artist}, ${a.year}`}</small></span></li>)}
           </ol>
         </div>
       </section>
 
-      <section className="people">
+      <section className="sheet">
         <div className="wrap">
-          <div className="strip">
-            <figure className="rv ph"><img src={img('g01')} alt="Goście przy barze" /><figcaption>piątek, 23:40</figcaption></figure>
-            <figure className="rv ph"><img src={img('v03')} alt="Para przy stoliku pod ceglaną ścianą" /><figcaption>stolik pod ścianą</figcaption></figure>
-            <figure className="rv ph"><img src={img('v04')} alt="Tost z serem i martini" /><figcaption>tost i martini, kuchnia do 23:00</figcaption></figure>
-            <figure className="rv ph"><img src={img('g03')} alt="Goście w Radiowej 58" /><figcaption>niedziela, cicho</figcaption></figure>
+          <div className="sec-h"><h2>Stykówka z jednego wieczoru</h2><p>Zdjęcia z piątku, od otwarcia do ostatniej płyty.</p></div>
+          <div className="contact">
+            {([['v01', 'Bar i ściana płyt w hali B', '18:10'], ['v02', 'Gramofon i wzmacniacz lampowy', '19:30'], ['v05', 'Skórka pomarańczy opalana nad Old Fashioned', '21:05'], ['v03', 'Para przy stoliku pod ceglaną ścianą', '22:40'], ['v04', 'Tost z serem i martini', '23:15'], ['v07', 'Ceglana brama od dziedzińca', '01:50']] as const).map(([n, a, t]) => (
+              <figure key={n}><img src={img(n)} alt={a} loading="lazy" /><figcaption>{t}</figcaption></figure>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="lofts">
         <div className="wrap lofts-in">
-          <figure className="rv ph"><img src={img('v07')} alt="Ceglana brama wejściowa nocą" /></figure>
+          <div className="fob" aria-hidden><span>58</span><i>Zakład</i></div>
           <div>
-            <p className="eyebrow">Piętro wyżej</p>
-            <h2>Śpisz w loftach <em>Zakład 58?</em></h2>
-            <p>Masz stolik bez rezerwacji, nawet w piątek, i 10% taniej na całą kartę. Pokaż brelok od klucza przy barze, to wystarczy.</p>
-            <div className="cta"><a className="btn" href={href('/stolik/')}>Stolik</a><a className="btn ghost" href={LOFTS}>Lofty Zakład 58 ↗</a></div>
+            <h2>Śpisz piętro wyżej, w loftach Zakład 58?</h2>
+            <p>Pokaż przy barze brelok od klucza. Masz stolik bez rezerwacji, nawet w piątek, i 10% taniej na całą kartę.</p>
+            <div className="cta"><a className="btn" href={href('/stolik/')}>Stolik</a><a className="btn ghost" href={LOFTS}>Lofty Zakład 58</a></div>
           </div>
         </div>
       </section>

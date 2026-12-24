@@ -15,11 +15,13 @@ export default function Albums() {
           const mine = on.includes(a.date);
           const left = a.seats - (mine ? 1 : 0);
           return (
-            <li key={a.date} className={`rv${mine ? ' mine' : ''}`}>
-              <span className="ad">{a.date}<small>śr · 20:00</small></span>
-              <span className="aa"><b>{a.album}</b><small>{a.artist} · {a.year} · {a.len}</small></span>
-              <span className="as">{left < 10 ? `zostało ${left} miejsc` : `${left} miejsc`}</span>
-              <button className="chip" aria-pressed={mine} onClick={() => { flip(a.date); setSent(false); }}>{mine ? 'Zapisane' : 'Zapisz mnie'}</button>
+            <li key={a.date} className={`ticket${mine ? ' mine' : ''}`}>
+              <span className="ad"><b>{a.date}</b><small>środa, 20:00</small></span>
+              <span className="aa"><b>{a.album}</b><small>{`${a.artist}, ${a.year}, ${a.len}`}</small></span>
+              <span className="stub">
+                <span className="as">{left < 10 ? `zostało ${left} miejsc` : `${left} miejsc`}</span>
+                <button className="chip" aria-pressed={mine} onClick={() => { flip(a.date); setSent(false); }}>{mine ? 'Zapisane' : 'Zapisz mnie'}</button>
+              </span>
             </li>
           );
         })}

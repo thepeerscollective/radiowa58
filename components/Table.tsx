@@ -37,20 +37,20 @@ export default function Table() {
   if (done) return (
     <div className="table done" role="status">
       <h3>Stolik czeka.</h3>
-      <p>{dd?.d} {dd?.n}, {hour}, {ppl} {ppl === 1 ? 'osoba' : ppl! < 5 ? 'osoby' : 'osób'} · {SPOTS.find(s => s[0] === spot)?.[1]}. Potwierdzimy SMS-em w ciągu godziny.</p>
+      <p>{`${dd?.d} ${dd?.n}, ${hour}, ${ppl} ${ppl === 1 ? 'osoba' : ppl! < 5 ? 'osoby' : 'osób'}, ${SPOTS.find(s => s[0] === spot)?.[1].toLowerCase()}. Potwierdzimy SMS-em w ciągu godziny.`}</p>
       <button className="btn ghost" onClick={() => setDone(false)}>Zmień coś</button>
     </div>
   );
   return (
     <form className="table" onSubmit={e => { e.preventDefault(); if (ready) setDone(true); }}>
       <fieldset>
-        <legend><b>1</b> Kiedy</legend>
+        <legend>Kiedy</legend>
         <div className="days">{days.map(x => <button type="button" key={x.k} className="day" disabled={x.closed} aria-pressed={day === x.k} onClick={() => { setDay(x.k); if (hour && new Date(x.k).getDay() === 0 && !HOURS.slice(0, 4).includes(hour)) setHour(null); }}><small>{x.d}</small>{x.n}</button>)}</div>
         <div className="chips">{hrs.map(h => <button type="button" key={h} className="chip" aria-pressed={hour === h} disabled={!day} onClick={() => setHour(h)}>{h}</button>)}</div>
         {!day && <p className="help">Najpierw dzień. W poniedziałki zamknięte.</p>}
       </fieldset>
       <fieldset>
-        <legend><b>2</b> Ile osób i gdzie</legend>
+        <legend>Ile osób i gdzie</legend>
         <div className="chips">{[1, 2, 3, 4, 5, 6].map(n => <button type="button" key={n} className="chip" aria-pressed={ppl === n} onClick={() => { setPpl(n); if (n > 2 && spot === 'bar') setSpot(null); }}>{n === 6 ? '6+' : n}</button>)}</div>
         <div className="spots">{SPOTS.map(([k, l, d]) => {
           const off = k === 'bar' && !!ppl && ppl > 2;
@@ -58,7 +58,7 @@ export default function Table() {
         })}</div>
       </fieldset>
       <fieldset>
-        <legend><b>3</b> Na kogo</legend>
+        <legend>Na kogo</legend>
         <div className="row2">
           <label><span>Imię</span><input value={name} onChange={e => setName(e.target.value)} placeholder="np. Marta" autoComplete="given-name" /></label>
           <label><span>Telefon</span><input value={tel} onChange={e => setTel(e.target.value)} placeholder="np. 600 100 200" inputMode="tel" autoComplete="tel" /></label>
