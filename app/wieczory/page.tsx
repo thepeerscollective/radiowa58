@@ -14,7 +14,7 @@ export default function Wieczory() {
       <section className="week"><div className="wrap"><Shelf /></div></section>
       <section className="alb">
         <div className="wrap">
-          <div className="sec-h"><h2>Środowe odsłuchy do świąt</h2><p>Wstęp wolny, ale trzeba się zapisać, bo na kanapach jest dwadzieścia miejsc.</p></div>
+          <div className="sec-h"><h2>Najbliższe środowe odsłuchy</h2><p>Wstęp wolny, ale trzeba się zapisać, bo na kanapach jest dwadzieścia miejsc.</p></div>
           <Albums />
         </div>
       </section>

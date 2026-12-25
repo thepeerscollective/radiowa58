@@ -3,7 +3,7 @@ export const NIGHTS: Night[] = [
   { d: 'wt', day: 'Wtorek', title: 'Polski jazz', who: 'płyty: Ola Wierzbicka', hrs: '18:00–24:00', what: 'Komeda, Stańko, Namysłowski, Novi Singers. Tylko polskie tłoczenia z lat 60. i 70.', img: 'v02', tone: '#E4572E', ink: '#141210', art: 'circle' },
   { d: 'śr', day: 'Środa', title: 'Cały album', who: 'odsłuch od A1 do B5', hrs: '18:00–24:00', what: 'O 20:00 jedna płyta w całości. Przez 40 minut nie podajemy przy barze i nie rozmawiamy.', img: 'v06', tone: '#EFE6D3', ink: '#141210', art: 'split' },
   { d: 'czw', day: 'Czwartek', title: 'Soul i bossa', who: 'płyty: Kuba Lis', hrs: '18:00–24:00', what: 'Brazylia, Filadelfia, trochę Detroit. Głośniej niż w środę, ciszej niż w piątek.', img: 'k02', tone: '#1F6F5C', ink: '#EFE6D3', art: 'arc' },
-  { d: 'pt', day: 'Piątek', title: 'Dwa gramofony', who: 'dwóch gości, set na zmianę', hrs: '18:00–02:00', what: 'Od 21:00 dwie osoby grają na zmianę po jednym utworze. Tylko winyl, bez laptopa.', img: 'v05', tone: '#C8321F', ink: '#EFE6D3', art: 'stripes' },
+  { d: 'pt', day: 'Piątek', title: 'Dwa gramofony', who: 'dwie osoby, set na zmianę', hrs: '18:00–02:00', what: 'Od 21:00 dwie osoby grają na zmianę po jednym utworze. Tylko winyl, bez laptopa.', img: 'v05', tone: '#C8321F', ink: '#EFE6D3', art: 'stripes' },
   { d: 'sob', day: 'Sobota', title: 'Nocna audycja', who: 'na żywo, jak w radiu', hrs: '18:00–02:00', what: 'O 22:00 audycja na żywo z mikrofonem przy barze. Zapowiedzi, dedykacje, bez reklam.', img: 'v03', tone: '#26408B', ink: '#EDC23B', art: 'dots' },
   { d: 'nd', day: 'Niedziela', title: 'Cicho', who: 'ambient i fortepian', hrs: '17:00–23:00', what: 'Sakamoto, Yoshimura, Satie. Herbata z rumem i stoliki rozsunięte szerzej.', img: 'g02', tone: '#8A8478', ink: '#141210', art: 'grid' },
 ];
@@ -37,10 +37,10 @@ export const FOOD = [
 ] as const;
 
 export const ALBUMS = [
-  { date: '18.11', artist: 'Krzysztof Komeda', album: 'Astigmatic', year: 1966, len: '37 min', seats: 9 },
-  { date: '25.11', artist: 'Alice Coltrane', album: 'Journey in Satchidananda', year: 1971, len: '39 min', seats: 14 },
-  { date: '02.12', artist: 'Marek Grechuta & Anawa', album: 'Korowód', year: 1971, len: '40 min', seats: 18 },
-  { date: '09.12', artist: 'Bill Evans Trio', album: 'Sunday at the Village Vanguard', year: 1961, len: '41 min', seats: 20 },
-  { date: '16.12', artist: 'Czesław Niemen', album: 'Enigmatic', year: 1970, len: '38 min', seats: 20 },
-  { date: '23.12', artist: 'Ryuichi Sakamoto', album: 'BTTB', year: 1998, len: '44 min', seats: 20 },
+  { artist: 'Krzysztof Komeda', album: 'Astigmatic', year: 1966, len: '37 min', seats: 9 },
+  { artist: 'Alice Coltrane', album: 'Journey in Satchidananda', year: 1971, len: '39 min', seats: 14 },
+  { artist: 'Marek Grechuta & Anawa', album: 'Korowód', year: 1971, len: '40 min', seats: 18 },
+  { artist: 'Bill Evans Trio', album: 'Sunday at the Village Vanguard', year: 1961, len: '41 min', seats: 20 },
+  { artist: 'Czesław Niemen', album: 'Enigmatic', year: 1970, len: '38 min', seats: 20 },
+  { artist: 'Ryuichi Sakamoto', album: 'BTTB', year: 1998, len: '44 min', seats: 20 },
 ];

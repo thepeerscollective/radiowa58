@@ -274,3 +274,28 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--yellow)}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.disc,.flip,.label{transition:none;animation:none}.vinyl.spin{animation:none}}
+
+/* booking confirmed: a ticket */
+.booked{display:grid;gap:18px;justify-items:start}
+.booked p{color:#d6cbb4;max-width:46ch}
+.tk-big{display:grid;grid-template-columns:minmax(0,1fr) 130px;width:min(100%,560px);background:var(--paper);color:var(--dark);transform:rotate(-1.5deg);box-shadow:0 26px 40px -24px #000;-webkit-mask:radial-gradient(circle 12px at calc(100% - 130px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at calc(100% - 130px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;animation:tkin .5s cubic-bezier(.3,.7,.2,1)}
+.tk-main{padding:22px 24px}
+.tk-main small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.tk-main h3{font-size:58px;margin:4px 0 12px}
+.tk-main dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.tk-main dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6c6457}
+.tk-main dd{font-size:17px;font-weight:600}
+.tk-stub{border-left:2px dashed rgba(20,18,16,.4);display:grid;place-content:center;text-align:center;background:var(--yellow)}
+.tk-stub b{font-family:var(--disp);font-weight:400;font-size:52px;line-height:.9}
+.tk-stub span{font-family:var(--mono);font-size:14px}
+@keyframes tkin{from{transform:translateY(24px) rotate(2deg);opacity:0}}
+.day i{display:block;font-style:normal;font-size:9.5px;font-family:var(--mono);color:var(--mut);text-transform:lowercase;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.tk-big{animation:none}}
+@media (max-width:760px){.tk-big{grid-template-columns:minmax(0,1fr) 90px;-webkit-mask:radial-gradient(circle 12px at calc(100% - 90px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at calc(100% - 90px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}.tk-main dl{grid-template-columns:1fr}.tk-stub b{font-size:38px}}
+
+.dzis{position:absolute;right:-10px;top:-10px;width:56px;height:56px;border-radius:50%;background:var(--yellow);color:var(--dark);display:grid;place-items:center;font-family:var(--hand);font-size:19px;transform:rotate(12deg);box-shadow:0 4px 8px rgba(0,0,0,.4);z-index:2}
+.shelf li.today .fr{outline:2px solid var(--yellow);outline-offset:4px}
+.today-note{margin-top:22px}
+
+.disc{touch-action:pan-y;cursor:grab}
+.disc.drag{transition:none;cursor:grabbing}

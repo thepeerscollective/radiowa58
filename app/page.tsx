@@ -2,7 +2,7 @@ import Sleeve from '@/components/Sleeve';
 import Shelf from '@/components/Shelf';
 import Tracklist from '@/components/Tracklist';
 import { img, href, LOFTS } from '@/lib/base';
-import { ALBUMS } from '@/lib/data';
+import Upcoming from '@/components/Upcoming';
 
 export default function Home() {
   return (
@@ -22,7 +22,6 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-h"><h2>Na półce w tym tygodniu</h2><p>Każdy wieczór ma swoją okładkę. Odwróć jedną, a z tyłu przeczytasz, kto gra i do której.</p></div>
           <Shelf />
-          <p className="closed hand">w poniedziałek zamknięte, wtedy myjemy płyty</p>
         </div>
       </section>
 
@@ -40,9 +39,7 @@ export default function Home() {
             <p>O 20:00 gasimy połowę świateł, a barman siada z nami. Przez czterdzieści minut nikt nie zamawia i nikt nie rozmawia. Potem gadamy o płycie, kto chce.</p>
             <a className="btn ghost" href={href('/wieczory/')}>Zapisz się na odsłuch</a>
           </div>
-          <ol className="tix">
-            {ALBUMS.slice(0, 3).map(a => <li key={a.date} className="ticket"><span className="ad"><b>{a.date}</b><small>środa, 20:00</small></span><span className="aa"><b>{a.album}</b><small>{`${a.artist}, ${a.year}`}</small></span></li>)}
-          </ol>
+          <Upcoming />
         </div>
       </section>
 
@@ -61,7 +58,7 @@ export default function Home() {
         <div className="wrap lofts-in">
           <div className="fob" aria-hidden><span>58</span><i>Zakład</i></div>
           <div>
-            <h2>Śpisz piętro wyżej, w loftach Zakład 58?</h2>
+            <h2>Śpisz piętro wyżej, w loftach Zakładu 58?</h2>
             <p>Pokaż przy barze brelok od klucza. Masz stolik bez rezerwacji, nawet w piątek, i 10% taniej na całą kartę.</p>
             <div className="cta"><a className="btn" href={href('/stolik/')}>Stolik</a><a className="btn ghost" href={LOFTS}>Lofty Zakład 58</a></div>
           </div>
